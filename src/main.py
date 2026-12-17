@@ -1,5 +1,6 @@
 from banco import elementos_quimicos, mapa_acentos, alfabeto
 
+
 def limpar_acentos(texto):
   novo_elemento_input = ""
   for A in texto:
@@ -8,8 +9,11 @@ def limpar_acentos(texto):
     elif A in alfabeto:
       novo_elemento_input += A
     else:
-       print(f"ERRO a palavra contém caracteres que não estão no alfabeto pt-BR. Caractere: {A}")
-       return None
+      print(
+          "ERRO a palavra contém caracteres que não estão no alfabeto pt-BR."
+          f" Caractere: {A}"
+      )
+      return None
   return novo_elemento_input
 
 
@@ -20,11 +24,19 @@ def buscar_elemento(novo_elemento_input):
     print("Elemento não encontrado.")
 
 
-# Loop principal do programa
 while True:
-  print("=====DETECTOR DE ELEMENTOS QUÍMICOS=====")
-  elemento_input = input("Digite qual elemento deseja procurar: ").lower().strip()
+  print("\n=====DETECTOR DE ELEMENTOS QUÍMICOS=====")
+  elemento_input = (
+      input("Digite qual elemento deseja procurar (ou 'sair' para encerrar): ")
+      .lower()
+      .strip()
+  )
+
+  if elemento_input in ("sair", "exit", "q"):
+    print("Encerrando o detector. Até mais!")
+    break
 
   novo_elemento_input = limpar_acentos(elemento_input)
 
-  buscar_elemento(novo_elemento_input)
+  if novo_elemento_input is not None:
+    buscar_elemento(novo_elemento_input)
