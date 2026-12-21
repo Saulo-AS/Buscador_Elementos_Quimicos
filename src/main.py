@@ -25,26 +25,30 @@ def buscar_elemento(novo_elemento_input):
 
 
 while True:
-  print("\n=====BUSCADOR DE ELEMENTOS QUÍMICOS=====")
-  print("1 - Mostrar tabela periódica completa")
-  print("2 - Buscar elementos")
-  escolha = input(": ")
-  if escolha == "1":
-    mostra_tabela()
-  elif escolha == "2":
-    elemento_input = (
-        input("\nDigite qual elemento deseja procurar (ou 'sair' para encerrar): ")
-        .lower()
-        .strip()
-    )
+  try:  
+    print("\n=====BUSCADOR DE ELEMENTOS QUÍMICOS=====")
+    print("1 - Mostrar tabela periódica completa")
+    print("2 - Buscar elementos")
+    escolha = input(": ")
+    if escolha == "1":
+      mostra_tabela()
+    elif escolha == "2":
+      elemento_input = (
+          input("\nDigite qual elemento deseja procurar (ou 'sair' para encerrar): ")
+          .lower()
+          .strip()
+      )
 
-    if elemento_input in ("sair", "exit", "q"):
-      print("Encerrando o detector. Até mais!")
-      break
+      if elemento_input in ("sair", "exit", "q"):
+        print("Encerrando o detector. Até mais!")
+        break
 
-    novo_elemento_input = limpar_acentos(elemento_input)
+      novo_elemento_input = limpar_acentos(elemento_input)
 
-    if novo_elemento_input is not None:
-      buscar_elemento(novo_elemento_input)
-  else:
-    print("ESCOLHA INVÁLIDA")
+      if novo_elemento_input is not None:
+        buscar_elemento(novo_elemento_input)
+    else:
+      print("ESCOLHA INVÁLIDA")
+  except KeyboardInterrupt:
+    print("\nPrograma interrompido.")
+    break
