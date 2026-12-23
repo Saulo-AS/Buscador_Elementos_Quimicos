@@ -7,11 +7,14 @@ Hidrogênio -> H
 ```
 # Tree
 ```text
-├──src
-│   ├──banco.py
-│   └──main.py
-├──.gitignore
-└──README.md
+├───src
+│   │   banco.py
+│   │   main.py
+│   │   tabela.py
+│   │   
+│   └───__pycache__
+│           
+└───__pycache__
 ```
 # Como executar
 ```bash
