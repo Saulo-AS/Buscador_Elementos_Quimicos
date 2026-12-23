@@ -1,5 +1,5 @@
 def mostra_tabela ():
-    print("\nH                                                   He")
+    print("\nH                                                  He")
     print("Li Be                               B  C  N  O  F  Ne")
     print("Na Mg                               Al Si P  S  Cl Ar")
     print("K  Ca Sc Ti V  Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr")
