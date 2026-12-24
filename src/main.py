@@ -1,25 +1,32 @@
+import os
 from banco import elementos_quimicos, mapa_acentos, alfabeto
 from tabela import mostra_tabela
 
 def limpar_acentos(texto):
-  novo_elemento_input = ""
-  for A in texto:
-    if A in mapa_acentos:
-      novo_elemento_input += mapa_acentos[A]
-    elif A in alfabeto:
-      novo_elemento_input += A
+  texto_limpo = ""
+  for acento in texto:
+    if acento in mapa_acentos:
+      texto_limpo += mapa_acentos[acento]
+    elif acento in alfabeto:
+      texto_limpo += acento
     else:
       print(
           "ERRO a palavra contém caracteres que não estão no alfabeto pt-BR."
-          f" Caractere: {A}"
+          f" Caractere: {acento}"
       )
       return None
-  return novo_elemento_input
+  return texto_limpo
 
 
-def buscar_elemento(novo_elemento_input):
-  if novo_elemento_input in elementos_quimicos:
-    print(elementos_quimicos[novo_elemento_input])
+def buscar_elemento(texto_limpo):
+  if texto_limpo in elementos_quimicos:
+    elemento = elementos_quimicos[texto_limpo]
+    os.system("cls" if os.name == "nt" else "clear")
+    print("\n--- FICHA DO ELEMENTO ---")
+    print(f"Nome: {elemento['nome']}")
+    print(f"Símbolo: {elemento['simbolo']}")
+    print(f"Número atômico: {elemento['numero']}")
+    print(f"Categoria: {elemento['categoria']}")
   else:
     print("Elemento não encontrado.")
 
@@ -43,10 +50,10 @@ while True:
         print("Encerrando o detector. Até mais!")
         break
 
-      novo_elemento_input = limpar_acentos(elemento_input)
+      texto_limpo = limpar_acentos(elemento_input)
 
-      if novo_elemento_input is not None:
-        buscar_elemento(novo_elemento_input)
+      if texto_limpo is not None:
+        buscar_elemento(texto_limpo)
     else:
       print("ESCOLHA INVÁLIDA")
   except KeyboardInterrupt:
