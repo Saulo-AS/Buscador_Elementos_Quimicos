@@ -3,7 +3,11 @@
 Software de busca de elementos químicos da tabela periódica.
 ## Exemplo:
 ```text
-Hidrogênio -> H
+--- FICHA DO ELEMENTO ---
+Nome: Hidrogênio
+Símbolo: H
+Número atômico: 1
+Categoria: Não metal
 ```
 # Tree
 ```text
