@@ -38,6 +38,8 @@ while True:
     print("2 - Buscar elementos")
     escolha = input(": ")
     if escolha == "1":
+      os.system("cls" if os.name == "nt" else "clear")
+      print("=" * 21 + "TABELA PERIÓDICA" + "=" * 21)
       mostra_tabela()
     elif escolha == "2":
       elemento_input = (
